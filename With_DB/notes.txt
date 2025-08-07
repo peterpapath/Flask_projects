@@ -1,0 +1,42 @@
+# Initialize DB in terminal
+export FLASK_APP=app:create_app
+flask db init # only once at the beggining
+
+flask db migrate  # every time a change is maded
+flask db upgrade # every time a change is maded
+
+# To run sql commands
+Install SQLite extension και SQLite Viewer extension
+
+
+# To edit file
+Press Ctrl+Shift+P (or Cmd+Shift+P on Mac) and type "SQLite: Open Database".
+Select your .db file.
+Right-click inside the file and select "Run Query" (or press Ctrl+Shift+Q).
+
+
+# Flask shell commands
+flask shell
+from sqlalchemy import text
+from app import db
+db.session.execute(text("INSERT INTO people (name, age) VALUES ('Petros', 17), ('Bob', 30);"))
+db.session.commit()
+from models import Person
+Person.query.all()
+# Now it should show the contents given before
+
+
+## User authentication
+# Add users from flask shell
+flask shell
+from sqlalchemy import text
+from app import db
+from models import User
+from flask_bcrypt import generate_password_hash
+db.session.execute(text("INSERT INTO users (username, password) VALUES ('petros', 'password123')"))
+db.session.commit()
+
+## To see users (also the imports)
+users = User.query.all()
+for user in users:
+    print(f"Username: {user.username}, Role: {user.role}")
